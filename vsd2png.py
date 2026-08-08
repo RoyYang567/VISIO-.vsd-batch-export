@@ -45,6 +45,9 @@ def convert_batch(input_dir_str, skip_last, first_n, output_format, use_en, log_
     error_count = 0
 
     try:
+        # 输出根目录：-en 模式为“输入目录名-en”，否则就是输入目录本身
+        output_base_path = input_path.parent / f"{input_path.name}-en" if use_en else input_path
+
         for root_dir, dirs, files in os.walk(input_path):
             for file_name in files:
                 if not file_name.lower().endswith(('.vsd', '.vsdx')):
@@ -55,12 +58,9 @@ def convert_batch(input_dir_str, skip_last, first_n, output_format, use_en, log_
                 rel_path = source_file_path.relative_to(input_path)
                 if use_en:
                     new_folder_parts = [f"{part}-en" for part in rel_path.parent.parts]
-                    output_root_name = f"{input_path.name}-en"
-                    output_base_path = input_path.parent / output_root_name
                     target_dir = output_base_path.joinpath(*new_folder_parts)
                     target_file_prefix = f"{source_file_path.stem}-en"
                 else:
-                    output_base_path = input_path
                     target_dir = input_path.joinpath(rel_path.parent)
                     target_file_prefix = source_file_path.stem
                 target_dir.mkdir(parents=True, exist_ok=True)
@@ -131,6 +131,7 @@ def convert_batch(input_dir_str, skip_last, first_n, output_format, use_en, log_
 
 class App:
     def __init__(self, root):
+        self.root = root
         root.title("Visio 批量转图片")
         root.geometry("640x480")
         root.minsize(560, 400)
@@ -179,7 +180,7 @@ class App:
         # 后台线程与日志队列
         self.log_queue = queue.Queue()
         self.worker = None
-        root.after(100, self.pump_log)
+        self.root.after(100, self.pump_log)
 
     def pick_dir(self):
         d = filedialog.askdirectory(title="选择包含 VSD 文件的根目录")
@@ -202,7 +203,7 @@ class App:
         if self.worker is not None and not self.worker.is_alive():
             self.start_btn.configure(state="normal")
             self.worker = None
-        self.log_box.master.after(100, self.pump_log)
+        self.root.after(100, self.pump_log)
 
     def start(self):
         input_dir = self.dir_var.get().strip()
