@@ -1,5 +1,7 @@
 # Visio 批量转图片 (vsd2png)
 
+[**English**](README.en.md) | 中文
+
 批量把 `.vsd` / `.vsdx` 文件导出为 PNG/JPG 图片的小工具，基于本地安装的 Microsoft Visio（COM 自动化）。
 
 ## 功能
