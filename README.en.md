@@ -2,14 +2,14 @@
 
 [**中文**](README.md) | English
 
-A small tool to batch-export `.vsd` / `.vsdx` files to PNG/JPG images, powered by a locally installed Microsoft Visio (via COM automation).
+Pick a folder, and batch-export all `.vsd` / `.vsdx` files to PNG/JPG images in one click, preserving the folder structure. Powered by a locally installed Microsoft Visio (via COM automation).
 
 ## Features
 
 - **Batch export**: recursively scans the selected directory for all `.vsd` / `.vsdx` files.
 - **Page range**: skip the last N pages of each file and/or export only the first N pages.
 - **Skip background pages**: automatically detects Visio background pages (PageType) and skips them.
-- **Translation workflow (`xxx-en` directory)**: when enabled, outputs to `<input directory>-en`, preserves the original folder structure, and appends `-en` to file names — handy for side-by-side translation review.
+- **Separate output folder (`xxx-en`)**: optionally outputs to `<input directory>-en`, keeping the original folder structure and appending `-en` to file names — handy for keeping different versions apart.
 - **Image formats**: supports `.png` / `.jpg`.
 - **UI logging**: background thread + queue echo, so converting large directories doesn't freeze the UI.
 
