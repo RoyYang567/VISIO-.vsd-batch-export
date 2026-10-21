@@ -26,7 +26,7 @@ python vsd2png.py
 
 ### Standalone exe (from Releases)
 
-Download `Vsd2Png.exe` from the [Releases](https://github.com/RoyYang567/VISIO-.vsd-batch-export/releases) page and double-click to run (Visio must still be installed on the machine).
+Download `Vsd2Png.exe` from the [Releases](https://github.com/chain567/visio-batch-image/releases) page and double-click to run (Visio must still be installed on the machine).
 
 ## Usage
 

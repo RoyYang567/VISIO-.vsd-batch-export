@@ -7,7 +7,7 @@
 ## 功能
 
 - **批量导出**：递归扫描所选目录下的所有 `.vsd` / `.vsdx` 文件。
-- **页面范围**：可「跳过每页最后 N 页」和「仅导出每页前 N 页」。
+- **页面范围**：可「跳过每个文件最后 N 页」和「仅导出每个文件前 N 页」。
 - **跳过背景页**：自动识别 Visio 背景页（PageType）并跳过。
 - **独立输出目录 (xxx-en)**：可选将结果输出到 `<输入目录>-en`，保持原始目录结构、文件名追加 `-en`，便于区分不同版本。
 - **图片格式**：支持 `.png` / `.jpg`。
@@ -26,12 +26,12 @@ python vsd2png.py
 
 ### 免安装 exe（Release 下载）
 
-从 [Releases](https://github.com/RoyYang567/VISIO-.vsd-batch-export/releases) 下载 `Vsd2Png.exe`，双击即用（仍需本机装有 Visio）。
+从 [Releases](https://github.com/chain567/visio-batch-image/releases) 下载 `Vsd2Png.exe`，双击即用（仍需本机装有 Visio）。
 
 ## 使用
 
 1. 点击「浏览…」选择包含 `.vsd` 文件的根目录。
-2. （可选）设置「跳过每页最后 N 页」「仅导出每页前 N 页」。
+2. （可选）设置「跳过每个文件最后 N 页」「仅导出每个文件前 N 页」。
 3. 选择图片格式、是否输出到 `xxx-en` 目录。
 4. 点击「开始转换」，日志区实时显示进度。
 
